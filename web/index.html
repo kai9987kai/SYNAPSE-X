@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYNAPSE-X v1.0 — Neurophysical Co-Evolution Observatory</title>
+<style>
+  :root {
+    --bg: #0b0f17; --panel: #131a26; --border: #243044; --text: #e2e8f0;
+    --muted: #94a3b8; --accent: #38bdf8; --ok: #34d399; --warn: #fbbf24; --bad: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: var(--panel); border-bottom: 1px solid var(--border); }
+  header h1 { margin: 0; font-size: 1.1rem; letter-spacing: 0.04em; color: var(--accent); }
+  .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 999px; background: #1e293b; color: var(--ok); border: 1px solid var(--border); }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 20px; background: #0f1520; border-bottom: 1px solid var(--border); }
+  nav button { background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 7px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+  nav button.active { background: var(--accent); color: #06101c; font-weight: 600; border-color: var(--accent); }
+  main { padding: 18px 20px; max-width: 1400px; margin: 0 auto; }
+  .tab { display: none; }
+  .tab.active { display: grid; grid-template-columns: 320px 1fr; gap: 16px; }
+  .tab.single.active { display: block; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .card h2 { margin: 0 0 10px; font-size: 0.95rem; color: var(--accent); }
+  label { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+  select, input[type="number"], input[type="range"] { width: 100%; margin-top: 4px; padding: 6px; background: #0b0f17; color: var(--text); border: 1px solid var(--border); border-radius: 5px; }
+  button.primary { margin-top: 12px; width: 100%; padding: 9px; background: var(--accent); color: #06101c; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+  button.primary:hover { filter: brightness(1.1); }
+  canvas { width: 100%; height: 360px; background: #070a10; border: 1px solid var(--border); border-radius: 8px; display: block; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 12px; }
+  .metric { background: #0b0f17; border: 1px solid var(--border); border-radius: 6px; padding: 8px; }
+  .metric .k { font-size: 0.72rem; color: var(--muted); }
+  .metric .v { font-size: 1.05rem; font-weight: 600; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--accent); }
+  pre { background: #070a10; padding: 10px; border-radius: 6px; border: 1px solid var(--border); overflow-x: auto; font-size: 0.78rem; color: #cbd5e1; }
+  @media (max-width: 850px) { .tab.active { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SYNAPSE-X v1.0 · Neurophysical Co-Evolution Observatory</h1>
+  <span class="badge" id="statusBadge">Offline / Localhost Ready</span>
+</header>
+<nav id="tabsNav">
+  <button class="active" data-tab="sim">1. Live Physics Lab</button>
+  <button data-tab="evo">2. Evolution & QD</button>
+  <button data-tab="regen">3. Regeneration Lab</button>
+  <button data-tab="cf">4. Counterfactual Studio</button>
+  <button data-tab="imag">5. Imagination Lab</button>
+  <button data-tab="hw">6. Hardware Constraints</button>
+  <button data-tab="cat">7. Neuron & Organ Catalogues</button>
+  <button data-tab="exp">8. Experiment Registry (36)</button>
+</nav>
+<main>
+  <!-- 1. LIVE PHYSICS LAB -->
+  <section class="tab active" id="tab-sim">
+    <div class="card">
+      <h2>Agent & Environment Controls</h2>
+      <label>Morphology Family
+        <select id="sim-family">
+          <option value="quadruped">Quadruped</option>
+          <option value="biped">Biped</option>
+          <option value="hexapod">Hexapod</option>
+          <option value="wheeled">Wheeled</option>
+          <option value="serpentine">Serpentine</option>
+          <option value="soft_spring">Soft-Spring</option>
+          <option value="hybrid_wheel_leg">Hybrid Wheel-Leg</option>
+        </select>
+      </label>
+      <label>Environment
+        <select id="sim-env">
+          <option value="uneven">Uneven Terrain</option>
+          <option value="flat">Flat Terrain</option>
+          <option value="sloped">Sloped Terrain</option>
+          <option value="stepped">Stepped Terrain</option>
+          <option value="low_friction">Low-Friction Ice</option>
+          <option value="obstacle_course">Obstacle Course</option>
+          <option value="resource_foraging">Resource Foraging</option>
+          <option value="heldout_rough">Held-out Rough</option>
+        </select>
+      </label>
+      <label>Controller Architecture
+        <select id="sim-ctrl">
+          <option value="hierarchical">Hierarchical (Central + X-REFLEXNET)</option>
+          <option value="centralised">Centralised Connectome Only</option>
+          <option value="distributed_only">Distributed Only (No Central)</option>
+          <option value="pid">Conventional PID Baseline</option>
+          <option value="cpg">Conventional CPG Baseline</option>
+          <option value="mlp">Feedforward MLP Baseline</option>
+        </select>
+      </label>
+      <label>Segment Length (<span id="lbl-seg">0.55</span>m)
+        <input type="range" id="sim-seg" min="0.25" max="0.95" step="0.05" value="0.55" oninput="document.getElementById('lbl-seg').textContent=this.value">
+      </label>
+      <label>Joint Stiffness (<span id="lbl-stiff">45</span>)
+        <input type="range" id="sim-stiff" min="10" max="150" step="5" value="45" oninput="document.getElementById('lbl-stiff').textContent=this.value">
+      </label>
+      <label><input type="checkbox" id="sim-stab"> Attach Passive Elastic Stabiliser</label>
+      <button class="primary" onclick="runSim()">Run Real Physics Simulation</button>
+    </div>
+    <div class="card">
+      <h2>Real Physics Trajectory & Body Schematic</h2>
+      <canvas id="simCanvas" width="800" height="360"></canvas>
+      <div class="metrics-grid" id="simMetrics"></div>
+    </div>
+  </section>
+
+  <!-- 2. EVOLUTION -->
+  <section class="tab" id="tab-evo">
+    <div class="card">
+      <h2>Co-Evolution Configuration</h2>
+      <label>Algorithm
+        <select id="evo-alg">
+          <option value="ga">Joint GA (Morphology + Weights)</option>
+          <option value="random">Random Search Baseline</option>
+        </select>
+      </label>
+      <label>Population Size <input type="number" id="evo-pop" value="8" min="4" max="24"></label>
+      <label>Generations <input type="number" id="evo-gen" value="5" min="2" max="15"></label>
+      <label><input type="checkbox" id="evo-imag"> Use Imagination Pre-Screening</label>
+      <button class="primary" onclick="runEvo()">Run Co-Evolution</button>
+    </div>
+    <div class="card">
+      <h2>Fitness Trajectory & MAP-Elites QD Archive</h2>
+      <canvas id="evoCanvas" width="800" height="300"></canvas>
+      <div class="metrics-grid" id="evoMetrics"></div>
+    </div>
+  </section>
+
+  <!-- 3. REGENERATION -->
+  <section class="tab" id="tab-regen">
+    <div class="card">
+      <h2>Damage & Recovery Protocol</h2>
+      <label>Damage Type
+        <select id="reg-dmg">
+          <option value="limb_loss">Limb Loss (Detachment)</option>
+          <option value="joint_seizure">Joint Seizure</option>
+          <option value="actuator_degradation">Actuator Degradation</option>
+          <option value="sensor_failure">Sensor Failure (X-EYE Loss)</option>
+          <option value="neural_lesion">Central Neural Lesion</option>
+        </select>
+      </label>
+      <label>Recovery Strategy
+        <select id="reg-strat">
+          <option value="combined_neurophysical">Combined Neurophysical Regeneration</option>
+          <option value="behavioural_compensation">Behavioural Compensation Only</option>
+          <option value="neural_compensation">Neural Compensation Only</option>
+          <option value="neurogenesis">Resource-Gated Neurogenesis</option>
+          <option value="physical_regeneration">Physical Regeneration Only</option>
+          <option value="morphological_compensation">Morphological Compensation</option>
+        </select>
+      </label>
+      <button class="primary" onclick="runRegen()">Execute Damage & Recovery Trial</button>
+    </div>
+    <div class="card">
+      <h2>Intact vs Unrecovered vs Recovered Capability</h2>
+      <div class="metrics-grid" id="regenMetrics"></div>
+      <pre id="regenJson">Click "Execute Damage & Recovery Trial" to run.</pre>
+    </div>
+  </section>
+
+  <!-- 4. COUNTERFACTUAL -->
+  <section class="tab" id="tab-cf">
+    <div class="card">
+      <h2>Causal Intervention Studio</h2>
+      <label>Intervention
+        <select id="cf-int">
+          <option value="remove_stabiliser">Remove Passive Stabiliser</option>
+          <option value="shorten_limbs">Shorten Limbs (-40%)</option>
+          <option value="lower_stiffness">Lower Joint Stiffness (-70%)</option>
+          <option value="disable_vision">Disable X-EYE Vision</option>
+        </select>
+      </label>
+      <button class="primary" onclick="runCF()">Run Paired Counterfactual</button>
+    </div>
+    <div class="card">
+      <h2>Paired Causal Effect (Identical Seed & Initial State)</h2>
+      <div class="metrics-grid" id="cfMetrics"></div>
+      <pre id="cfJson">Click "Run Paired Counterfactual" to compare.</pre>
+    </div>
+  </section>
+
+  <!-- 5. IMAGINATION -->
+  <section class="tab single" id="tab-imag">
+    <div class="card">
+      <h2>Standalone Predictive Body-Model & Imagination Candidate Ranking</h2>
+      <button class="primary" style="max-width:280px" onclick="runImag()">Generate & Evaluate Candidates</button>
+      <table>
+        <thead><tr><th>Candidate</th><th>Predicted Fitness</th><th>Actual Physics Fitness</th><th>Abs Error</th><th>Uncertainty</th><th>Selected</th></tr></thead>
+        <tbody id="imagBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. HARDWARE -->
+  <section class="tab" id="tab-hw">
+    <div class="card">
+      <h2>Virtual Hardware Constraints</h2>
+      <label>Quantisation Bits <input type="number" id="hw-bits" value="4" min="2" max="16"></label>
+      <label>Analogue Noise Std <input type="number" id="hw-noise" value="0.05" step="0.01" min="0" max="0.4"></label>
+      <button class="primary" onclick="runHW()">Evaluate Under Hardware Limits</button>
+    </div>
+    <div class="card">
+      <h2>Unconstrained vs Quantised/Noisy Performance & SPICE Netlist</h2>
+      <div class="metrics-grid" id="hwMetrics"></div>
+      <pre id="hwSpice"></pre>
+    </div>
+  </section>
+
+  <!-- 7. CATALOGUES -->
+  <section class="tab single" id="tab-cat">
+    <div class="card">
+      <h2>Synthetic Neurons, Organelles, and Sensory Organ Foundry</h2>
+      <div id="catContent">Loading catalogues...</div>
+    </div>
+  </section>
+
+  <!-- 8. EXPERIMENTS -->
+  <section class="tab single" id="tab-exp">
+    <div class="card">
+      <h2>Registered Scientific Experiments (SX-001 to SX-036)</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Title</th><th>Hypothesis</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="expBody"></tbody>
+      </table>
+      <pre id="expOut" style="margin-top:12px;">Select an experiment to run paired-seed verification.</pre>
+    </div>
+  </section>
+</main>
+
+<script>
+const navBtns = document.querySelectorAll('#tabsNav button');
+navBtns.forEach(btn => btn.addEventListener('click', () => {
+  navBtns.forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+}));
+
+function renderMetrics(containerId, obj) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = Object.entries(obj).map(([k, v]) =>
+    `<div class="metric"><div class="k">${k}</div><div class="v">${typeof v === 'number' ? Number(v).toFixed(3).replace(/\.000$/, '') : v}</div></div>`
+  ).join('');
+}
+
+async function runSim() {
+  const payload = {
+    family: document.getElementById('sim-family').value,
+    env_kind: document.getElementById('sim-env').value,
+    controller_mode: document.getElementById('sim-ctrl').value,
+    segment_length: parseFloat(document.getElementById('sim-seg').value),
+    joint_stiffness: parseFloat(document.getElementById('sim-stiff').value),
+    has_passive_stabiliser: document.getElementById('sim-stab').checked,
+    steps: 240
+  };
+  const res = await fetch('/api/simulate', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+  const data = await res.json();
+  renderMetrics('simMetrics', {
+    distance_x: data.metrics.distance_x,
+    mean_speed: data.metrics.mean_speed,
+    stability: data.metrics.stability,
+    falls: data.metrics.falls,
+    energy_spent: data.metrics.energy_spent,
+    neural_ops: data.metrics.neural_ops,
+    schema_mse: data.metrics.body_schema_mse,
+    fitness: data.metrics.fitness
+  });
+  drawSimCanvas(data.terrain, data.trajectory, data.body);
+}
+
+function drawSimCanvas(terrain, traj, body) {
+  const c = document.getElementById('simCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  const scale = 24, ox = 100, oy = c.height - 80;
+  // Terrain
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.beginPath();
+  terrain.forEach(([x, y], i) => {
+    const px = ox + x * scale, py = oy - y * scale;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  });
+  ctx.stroke();
+  // Trajectory
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.beginPath();
+  traj.forEach((p, i) => {
+    const px = ox + p.x * scale, py = oy - p.y * scale;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  });
+  ctx.stroke();
+  // Final COM marker
+  if (traj.length) {
+    const last = traj[traj.length - 1];
+    ctx.fillStyle = '#34d399';
+    ctx.beginPath(); ctx.arc(ox + last.x * scale, oy - last.y * scale, 6, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+async function runEvo() {
+  const payload = {
+    algorithm: document.getElementById('evo-alg').value,
+    population_size: parseInt(document.getElementById('evo-pop').value),
+    generations: parseInt(document.getElementById('evo-gen').value),
+    use_imagination: document.getElementById('evo-imag').checked
+  };
+  const res = await fetch('/api/evolve', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+  const data = await res.json();
+  renderMetrics('evoMetrics', {
+    best_fitness: data.best_fitness,
+    distance_x: data.best_metrics.distance_x,
+    qd_cells: data.qd_archive.length,
+    physics_evals: data.total_physics_evals,
+    imagination_ops: data.total_imagination_ops
+  });
+  const c = document.getElementById('evoCanvas'), ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  const hist = data.history;
+  if (!hist.length) return;
+  const maxF = Math.max(...hist.map(h => h.best_fitness), 1);
+  const minF = Math.min(...hist.map(h => h.mean_fitness), 0);
+  const rng = Math.max(1, maxF - minF);
+  const plot = (key, color) => {
+    ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+    hist.forEach((h, i) => {
+      const x = 40 + (i / Math.max(1, hist.length - 1)) * (c.width - 80);
+      const y = c.height - 30 - ((h[key] - minF) / rng) * (c.height - 60);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  };
+  plot('best_fitness', '#34d399');
+  plot('mean_fitness', '#38bdf8');
+}
+
+async function runRegen() {
+  const payload = {
+    damage_kind: document.getElementById('reg-dmg').value,
+    strategy: document.getElementById('reg-strat').value
+  };
+  const res = await fetch('/api/regenerate', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+  const data = await res.json();
+  renderMetrics('regenMetrics', {
+    intact_fitness: data.intact.fitness,
+    unrecovered_fitness: data.unrecovered.fitness,
+    recovered_fitness: data.recovered.fitness,
+    repair_material_used: data.resources.material_repair
+  });
+  document.getElementById('regenJson').textContent = JSON.stringify({intact: data.intact, unrecovered: data.unrecovered, recovered: data.recovered}, null, 2);
+}
+
+async function runCF() {
+  const payload = {intervention: document.getElementById('cf-int').value};
+  const res = await fetch('/api/counterfactual', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+  const data = await res.json();
+  renderMetrics('cfMetrics', {
+    baseline_fitness: data.baseline.fitness,
+    counterfactual_fitness: data.counterfactual.fitness,
+    causal_delta_fitness: data.causal_delta_fitness,
+    causal_delta_distance: data.causal_delta_distance
+  });
+  document.getElementById('cfJson').textContent = JSON.stringify({baseline: data.baseline, counterfactual: data.counterfactual}, null, 2);
+}
+
+async function runImag() {
+  const res = await fetch('/api/imagine', {method: 'POST'});
+  const data = await res.json();
+  document.getElementById('imagBody').innerHTML = data.proposals.map(p =>
+    `<tr><td>${p.description}</td><td>${p.predicted_fitness}</td><td>${p.actual_fitness}</td><td>${p.prediction_error}</td><td>${p.uncertainty}</td><td>${p.selected ? 'YES' : ''}</td></tr>`
+  ).join('');
+}
+
+async function runHW() {
+  const payload = {
+    quant_bits: parseInt(document.getElementById('hw-bits').value),
+    analog_noise_std: parseFloat(document.getElementById('hw-noise').value)
+  };
+  const res = await fetch('/api/hardware', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+  const data = await res.json();
+  renderMetrics('hwMetrics', {
+    ideal_fitness: data.unconstrained.fitness,
+    constrained_fitness: data.constrained.fitness,
+    ideal_dist: data.unconstrained.distance_x,
+    constrained_dist: data.constrained.distance_x
+  });
+  document.getElementById('hwSpice').textContent = data.spice_preview;
+}
+
+async function loadInitial() {
+  try {
+    const h = await (await fetch('/api/health')).json();
+    document.getElementById('statusBadge').textContent = `Connected · ${h.hardware.os} (${h.hardware.cpu_count} CPUs · ${h.hardware.recommended_profile})`;
+    const cat = await (await fetch('/api/catalogues')).json();
+    document.getElementById('catContent').innerHTML =
+      `<p><strong>Synthetic Neuron Families:</strong> ${Object.keys(cat.neurons).length} | <strong>Organelles:</strong> ${Object.keys(cat.organelles).length} | <strong>Sensory Organs:</strong> ${Object.keys(cat.sensory_organs).length}</p>` +
+      `<table><thead><tr><th>Neuron Family</th><th>Tau</th><th>Cost</th><th>Function</th></tr></thead><tbody>` +
+      Object.values(cat.neurons).map(n => `<tr><td>${n.family}</td><td>${n.tau}</td><td>${n.compute_cost}</td><td>${n.description}</td></tr>`).join('') +
+      `</tbody></table>`;
+    const exps = await (await fetch('/api/experiments')).json();
+    document.getElementById('expBody').innerHTML = exps.experiments.map(e =>
+      `<tr><td>${e.exp_id}</td><td>${e.title}</td><td>${e.hypothesis_id}</td><td>${e.status}</td><td><button onclick="runExp('${e.exp_id}')">Run</button></td></tr>`
+    ).join('');
+  } catch (e) {
+    document.getElementById('statusBadge').textContent = 'Static Offline Mode';
+  }
+}
+
+async function runExp(id) {
+  document.getElementById('expOut').textContent = `Running ${id} across paired seeds...`;
+  const res = await fetch('/api/run-experiment?exp_id=' + encodeURIComponent(id), {method: 'POST'});
+  const data = await res.json();
+  document.getElementById('expOut').textContent = JSON.stringify(data, null, 2);
+}
+
+loadInitial();
+</script>
+</body>
+</html>

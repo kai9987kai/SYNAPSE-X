@@ -1,0 +1,211 @@
+{
+  "seed": 42,
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Initial flat locomotion",
+      "metrics": {
+        "distance_x": -1.2214,
+        "mean_speed": -0.3054,
+        "stability": 0.4686,
+        "falls": 36,
+        "energy_spent": 600.0,
+        "mechanical_work": 441.1583,
+        "elastic_energy_mean": 49.7216,
+        "neural_ops": 219240,
+        "comm_messages": 960,
+        "body_schema_mse": 0.008965,
+        "resources_collected": 0.0,
+        "fitness": -23.9683,
+        "valid_physics": true,
+        "violations": [],
+        "failure_counts": {
+          "coordination_failure": 36
+        }
+      }
+    },
+    {
+      "stage": 2,
+      "name": "Uneven terrain challenge",
+      "metrics": {
+        "distance_x": -1.0575,
+        "mean_speed": -0.2644,
+        "stability": 0.3322,
+        "falls": 0,
+        "energy_spent": 600.0,
+        "mechanical_work": 434.8286,
+        "elastic_energy_mean": 48.9058,
+        "neural_ops": 219238,
+        "comm_messages": 960,
+        "body_schema_mse": 0.00946,
+        "resources_collected": 0.0,
+        "fitness": -18.7861,
+        "valid_physics": true,
+        "violations": [],
+        "failure_counts": {}
+      }
+    },
+    {
+      "stage": 5,
+      "name": "Imagination-guided candidate selection",
+      "predicted_fitness": -18.1487,
+      "description": "cand_4: seg_len=0.56, stiff=45.0, tail=False"
+    },
+    {
+      "stage": 7,
+      "name": "Co-evolved morphology + neural adaptation",
+      "metrics": {
+        "distance_x": 0.44,
+        "mean_speed": 0.132,
+        "stability": 0.857,
+        "falls": 0,
+        "energy_spent": 600.0,
+        "mechanical_work": 462.451,
+        "elastic_energy_mean": 38.8086,
+        "neural_ops": 261505,
+        "comm_messages": 800,
+        "body_schema_mse": 0.008939,
+        "resources_collected": 0.0,
+        "fitness": -13.692,
+        "valid_physics": true,
+        "violations": [],
+        "failure_counts": {}
+      }
+    },
+    {
+      "stage": 9,
+      "name": "Damage & recovery comparison",
+      "behavioural_only": {
+        "distance_x": -0.1963,
+        "mean_speed": -0.0491,
+        "stability": 0.829,
+        "falls": 0,
+        "energy_spent": 600.0,
+        "mechanical_work": 437.281,
+        "elastic_energy_mean": 49.3476,
+        "neural_ops": 221520,
+        "comm_messages": 960,
+        "body_schema_mse": 0.009801,
+        "resources_collected": 0.0,
+        "fitness": -15.0763,
+        "valid_physics": true,
+        "violations": [],
+        "failure_counts": {}
+      },
+      "combined_neurophysical": {
+        "distance_x": -0.1963,
+        "mean_speed": -0.0491,
+        "stability": 0.829,
+        "falls": 0,
+        "energy_spent": 600.0,
+        "mechanical_work": 437.281,
+        "elastic_energy_mean": 49.3476,
+        "neural_ops": 221520,
+        "comm_messages": 960,
+        "body_schema_mse": 0.009811,
+        "resources_collected": 0.0,
+        "fitness": -15.0763,
+        "valid_physics": true,
+        "violations": [],
+        "failure_counts": {}
+      }
+    },
+    {
+      "stage": 10,
+      "name": "Held-out rough terrain generalisation",
+      "metrics": {
+        "distance_x": 0.235,
+        "mean_speed": 0.0588,
+        "stability": 0.6729,
+        "falls": 0,
+        "energy_spent": 600.0,
+        "mechanical_work": 461.7319,
+        "elastic_energy_mean": 25.9099,
+        "neural_ops": 313655,
+        "comm_messages": 960,
+        "body_schema_mse": 0.009206,
+        "resources_collected": 0.0,
+        "fitness": -14.8385,
+        "valid_physics": true,
+        "violations": [],
+        "failure_counts": {}
+      }
+    },
+    {
+      "stage": 11,
+      "name": "4-bit hardware-constrained execution",
+      "metrics": {
+        "distance_x": -0.0709,
+        "mean_speed": -0.0177,
+        "stability": 0.7622,
+        "falls": 0,
+        "energy_spent": 600.0,
+        "mechanical_work": 434.2406,
+        "elastic_energy_mean": 32.8246,
+        "neural_ops": 313653,
+        "comm_messages": 960,
+        "body_schema_mse": 0.008657,
+        "resources_collected": 0.0,
+        "fitness": -15.0931,
+        "valid_physics": true,
+        "violations": [],
+        "failure_counts": {}
+      }
+    },
+    {
+      "stage": 12,
+      "name": "Matched baseline comparison",
+      "pid": {
+        "distance_x": -0.0567,
+        "mean_speed": -0.0142,
+        "stability": 0.945,
+        "falls": 0,
+        "energy_spent": 600.0,
+        "mechanical_work": 439.9225,
+        "elastic_energy_mean": 35.5749,
+        "neural_ops": 7680,
+        "comm_messages": 0,
+        "body_schema_mse": 0.013369,
+        "resources_collected": 0.0,
+        "fitness": -14.3336,
+        "valid_physics": true,
+        "violations": [],
+        "failure_counts": {}
+      },
+      "cpg": {
+        "distance_x": -0.1206,
+        "mean_speed": -0.0301,
+        "stability": 0.9295,
+        "falls": 0,
+        "energy_spent": 600.0,
+        "mechanical_work": 450.8613,
+        "elastic_energy_mean": 10.5581,
+        "neural_ops": 11520,
+        "comm_messages": 0,
+        "body_schema_mse": 0.012002,
+        "resources_collected": 0.0,
+        "fitness": -14.5232,
+        "valid_physics": true,
+        "violations": [],
+        "failure_counts": {}
+      },
+      "synapse_x": {
+        "distance_x": 0.44,
+        "mean_speed": 0.132,
+        "stability": 0.857,
+        "falls": 0,
+        "energy_spent": 600.0,
+        "mechanical_work": 462.451,
+        "elastic_energy_mean": 38.8086,
+        "neural_ops": 261505,
+        "comm_messages": 800,
+        "body_schema_mse": 0.008939,
+        "resources_collected": 0.0,
+        "fitness": -13.692,
+        "valid_physics": true,
+        "violations": [],
+        "failure_counts": {}
+      }
+    }
+  ]
+}

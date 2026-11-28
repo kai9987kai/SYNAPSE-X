@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synapse-x"
+version = "1.0.0"
+description = "SYNAPSE-X: Adaptive Embodied Intelligence, Neurophysical Co-Evolution, Synthetic Sensory Organs and Regenerative Morphological Computing"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "kai9987kai / SYNAPSE-X Contributors"}
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "pymunk>=7.0.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.5.0",
+    "matplotlib>=3.8.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.27.0",
+    "reportlab>=4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+torch = [
+    "torch>=2.1.0",
+]
+
+[project.scripts]
+synapse-x = "synapse_x.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
